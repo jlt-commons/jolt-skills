@@ -6,6 +6,7 @@ Agent skills for building apps on [Jolt](https://jolt-lang.net) with the jolt-la
 |---|---|
 | `jolt` | The base: projects, deps.edn, tasks, `jolt build`, FFI, where jolt differs from JVM Clojure, and a catalog of every jolt-lang / jlt-commons library (`jolt/references/ecosystem.md`) |
 | `jolt-nrepl` | REPL-driven work through the [jolt-nrepl-mcp](https://github.com/jlt-commons/jolt-nrepl-mcp) tools |
+| `jolt-watch` | Watch-driven development: `jolt watch` reloading a running program on save, what survives a reload, designing for restarts, an Integrant system restarted from `after-ns-reload` |
 | `jolt-debug` | Diagnosing hard bugs: a red-capable feedback loop first (REPL, test, script), then minimise, ranked falsifiable hypotheses, one-variable instrumentation, a regression test |
 | `jolt-style` | Style review against a written guide (`jolt-style/references/style-guide.md`, or the project's own) |
 | `clj-refactor` | Review for mechanism/policy separation |
