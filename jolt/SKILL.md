@@ -123,6 +123,7 @@ jolt -e '(+ 1 2)'                 # eval; also the fastest way to check a fact
 jolt                              # REPL (resolves deps.edn first)
 jolt nrepl-server [port]          # nREPL on 7888, writes .nrepl-port
 jolt -m myapp.core args           # run -main (same as: jolt run -m ...)
+jolt watch -m myapp.core          # run -main, reload changed namespaces on save
 jolt script.clj args              # run a file; #!/usr/bin/env jolt makes it a script
 jolt -M:test  /  -X:alias k v     # aliases, as with the Clojure CLI
 jolt tasks  /  jolt <task> args   # deps.edn or bb.edn :tasks
@@ -152,6 +153,10 @@ the `jolt-nrepl` skill for the workflow: reproduce and try a fix in
 `nrepl_eval`, then write the file, `nrepl_load_file` it and `nrepl_test`;
 capture values instead of adding `println`; cold-load before committing.
 For a bug whose cause isn't obvious, load `jolt-debug`.
+
+**Reloading on save.** `jolt watch -m my.app` runs the program and reloads each
+changed namespace and its dependents into it, no REPL needed. Load
+`jolt-watch` for how reloads behave and how to structure the program for them.
 
 For navigation and edits, use the `jolt-lsp` MCP tools
 (https://github.com/jlt-commons/jolt-lsp; load the `jolt-lsp` skill):
